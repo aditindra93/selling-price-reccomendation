@@ -163,7 +163,7 @@ select.in{appearance:none;-webkit-appearance:none;padding-right:36px;background-
 
 /* status tags */
 .chip{display:inline-flex;align-items:center;font:700 11px var(--text);text-transform:uppercase;letter-spacing:.1em;padding:2px 8px;border:1px solid color-mix(in srgb,var(--t-fg,var(--muted)) 55%,transparent);color:var(--t-fg,var(--muted));background:var(--t-bg,var(--sunk));white-space:nowrap}
-[data-tone="rugi"],[data-tone="rendah"]{--t-fg:var(--red);--t-bg:var(--red-bg)}
+[data-tone="rugi"],[data-tone="sangat"],[data-tone="rendah"]{--t-fg:var(--red);--t-bg:var(--red-bg)}
 [data-tone="bottom"]{--t-fg:var(--rust);--t-bg:var(--rust-bg)}
 [data-tone="minimal"]{--t-fg:var(--ochre);--t-bg:var(--ochre-bg)}
 [data-tone="standar"]{--t-fg:var(--navy);--t-bg:var(--navy-bg)}
@@ -416,7 +416,7 @@ input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-sea
   <div class="head">
     <div class="kicker"><span>Per kg &middot; PPN 11%</span><span class="dateline"></span></div>
     <h2 id="h-harga">Selling Price Recommendation</h2>
-    <p>Input COGS, lalu hitung referensi harga jual berdasarkan target harga / target margin tertentu.</p>
+    <p>Masukkan COGS, lalu lihat harga jual di tiap tingkat margin. Semua angka per kg. Angka awal hanya contoh.</p>
   </div>
 
   <div class="split">
@@ -426,10 +426,10 @@ input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-sea
         <label class="frow" for="inBiaya"><span class="k">Biaya lain (kemasan / ongkir)</span><span class="v"><span class="u">Rp</span><input id="inBiaya" type="number" inputmode="decimal" min="0" step="any"><span class="u">/kg</span></span></label>
         <div class="frow static"><span class="k" id="lblStep">Pembulatan ke atas</span>
           <div class="v"><div class="seg" role="group" aria-labelledby="lblStep" data-seg="step" data-num="1">
-            <button type="button" data-v="0">Tanpa</button><button type="button" data-v="500">500</button><button type="button" data-v="1000">1.000</button>
+            <button type="button" data-v="0">0</button><button type="button" data-v="500">500</button><button type="button" data-v="1000">1.000</button>
           </div>
           <div class="seg" role="group" aria-labelledby="lblStep" data-seg="stepU" data-num="1" hidden>
-            <button type="button" data-v="0">Tanpa</button><button type="button" data-v="0.01">$0,01</button><button type="button" data-v="0.05">$0,05</button>
+            <button type="button" data-v="0">0</button><button type="button" data-v="0.01">$0,01</button><button type="button" data-v="0.05">$0,05</button>
           </div></div>
         </div>
       </div>
@@ -484,7 +484,7 @@ input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-sea
             <label class="frow" for="inTPrice"><span class="k">Target harga jual</span><span class="v"><span class="u cur-u">Rp</span><input id="inTPrice" type="number" inputmode="decimal" min="0" step="any"><span class="u">/kg</span></span></label>
             <div class="frow static"><span class="k" id="lblPin">Harga yang dimasukkan</span>
               <div class="v"><div class="seg" role="group" aria-labelledby="lblPin" data-seg="pin">
-                <button type="button" data-v="0">Sebelum PPN</button><button type="button" data-v="1">Incl. PPN</button>
+                <button type="button" data-v="0">Excl. PPN</button><button type="button" data-v="1">Incl. PPN</button>
               </div></div>
             </div>
           </div>
@@ -503,7 +503,7 @@ input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-sea
 
   <div class="stack section">
     <div>
-      <h3 class="h3">Tabel margin 1% – 30%</h3>
+      <h3 class="h3">Tabel Margin (1% – 30%)</h3>
       <p class="sub">Baris yang sesuai dengan kalkulator di atas diberi warna.</p>
     </div>
     <div class="card flush">
@@ -522,7 +522,7 @@ input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-sea
   <div class="head">
     <div class="kicker"><span>Impor &middot; USD ke Rupiah</span><span class="dateline"></span></div>
     <h2 id="h-est">Estimasi COGS</h2>
-    <p>Hitung estimasi COGS barang impor. Perhitungan yang lebih pasti  dan detail bisa dikomparasikan dengan Bu Marcella.</p>
+    <p>Hitung COGS barang impor per kg, lalu terapkan langsung ke halaman Harga Jual. Angka awal hanya contoh.</p>
   </div>
 
   <div class="split">
@@ -542,7 +542,7 @@ input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-sea
         <div class="num" id="estCogs">–</div>
         <div class="cap" id="estFormula">(Buy price + Margin APAC + Clearance) × rate</div>
       </div>
-      <button type="button" class="btn light" id="applyEst" style="height:44px">Terapkan ke Harga Jual (USD)</button>
+      <button type="button" class="btn light" id="applyEst" style="height:44px">Terapkan ke Harga Jual (IDR)</button>
     </div>
   </div>
 
@@ -560,8 +560,8 @@ input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-sea
 
   <div class="stack section">
     <div>
-      <h3 class="h3">Hitung balik: target harga jual ke buy price</h3>
-      <p class="sub">Isi target harga jual dan margin. Rate, kontainer, margin APAC, dan clearance mengikuti isian di atas.</p>
+      <h3 class="h3">Hitung Balik: Perkiraan Harga Beli Impor</h3>
+      <p class="sub">Hitung balik target harga jual & margin di customer untuk memperkirakan negosiasi harga beli impor ke Marvin.</p>
     </div>
     <div class="split">
       <div class="stack">
@@ -570,7 +570,7 @@ input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-sea
           <label class="frow" for="xMargin"><span class="k">Target margin</span><span class="v"><input id="xMargin" type="number" inputmode="decimal" step="any"><span class="u">%</span></span></label>
           <div class="frow static"><span class="k" id="lblXPin">Harga target</span>
             <div class="v"><div class="seg" role="group" aria-labelledby="lblXPin" data-seg="rPin">
-              <button type="button" data-v="0">Sebelum PPN</button><button type="button" data-v="1">Incl. PPN</button>
+              <button type="button" data-v="0">Excl. PPN</button><button type="button" data-v="1">Incl. PPN</button>
             </div></div>
           </div>
           <div class="frow static"><span class="k" id="lblXBasis">Margin dihitung dari</span>
@@ -599,7 +599,7 @@ input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-sea
   <div class="head">
     <div class="kicker"><span>Referensi COGS &middot; Google Sheet</span><span class="dateline"></span></div>
     <h2 id="h-ref">Price Reference</h2>
-    <p>Referensi COGS produk eksisting dengan harga tertinggi berdasarkan ketersediaan ready stock saat ini.</p>
+    <p>Daftar COGS per produk beserta principal-nya. Terapkan satu baris ke halaman Harga Jual, atau buka Price History untuk melihat dan mencatat harga per MT.</p>
   </div>
 
   <div class="card" id="sheetBox">
@@ -684,7 +684,7 @@ input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-sea
   <div class="head">
     <div class="kicker"><span>Catatan harga &middot; USD per MT</span><span class="dateline"></span></div>
     <h2 id="h-hist">Price History</h2>
-    <p>Berdasarkan price update yang diberikan oleh Marvin, diharapkan update secara berkala.</p>
+    <p>Catat harga terbaru tiap produk beserta tanggalnya. Makin banyak catatan, makin jelas grafik naik-turunnya.</p>
   </div>
 
   <div class="hwarn" id="hWarn" role="status" hidden></div>
@@ -832,9 +832,10 @@ function marginFromPrice(c,p,basis){ if(!(p>0)||!(c>0)) return NaN; return basis
 function statusOf(m){
   if(!isFinite(m)) return null;
   m = Math.round(m*100)/100;
-  if(m<0) return {key:'rugi',label:'Rugi'};
-  if(m<5) return {key:'rendah',label:'Rendah'};
-  if(m<6) return {key:'bottom',label:'Bottom price'};
+  if(m<1) return {key:'rugi',label:'Di bawah 1% / Rugi'};
+  if(m<5) return {key:'sangat',label:'Sangat rendah'};
+  if(m<7) return {key:'rendah',label:'Rendah'};
+  if(m<8) return {key:'bottom',label:'Bottom price'};
   if(m<10) return {key:'minimal',label:'Minimal'};
   if(m<15) return {key:'standar',label:'Standar'};
   if(m<25) return {key:'good',label:'Good margin'};
@@ -1024,9 +1025,8 @@ $('#applyRev').addEventListener('click',()=>{
 
 $('#applyEst').addEventListener('click',()=>{
   const c=estCalc(); if(!c.ok) return;
-  const kg=c.buyKg+c.apacKg+c.clrKg;
-  S.cur='usd'; S.cogsU=String(+kg.toFixed(6)); S.src='Estimasi COGS'; syncInputs(); saveState(); refresh();
-  location.hash='harga-jual'; toast('COGS '+usdS(kg)+'/kg diterapkan ke Harga Jual (USD)');
+  S.cur='idr'; S.cogs=String(Math.round(c.cogs)); S.src='Estimasi COGS'; syncInputs(); saveState(); refresh();
+  location.hash='harga-jual'; toast('COGS '+rp(c.cogs)+'/kg diterapkan ke Harga Jual (IDR)');
 });
 
 /* ---------- render: halaman 3 ---------- */
